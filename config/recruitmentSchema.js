@@ -19,8 +19,7 @@ export const ensureRecruitmentSchema = async () => {
       created_by BIGINT NULL,
 
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
+      updated_at DATETIME NULL DEFAULT NULL,
 
       KEY recruitment_jobs_status_idx (status)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
@@ -47,8 +46,7 @@ export const ensureRecruitmentSchema = async () => {
       created_by BIGINT NULL,
 
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
+      updated_at DATETIME NULL DEFAULT NULL,
 
       KEY recruitment_candidates_stage_idx (stage),
       KEY recruitment_candidates_email_idx (email),
@@ -76,8 +74,7 @@ export const ensureRecruitmentSchema = async () => {
       created_by BIGINT NULL,
 
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
+      updated_at DATETIME NULL DEFAULT NULL,
 
       KEY recruitment_interviews_date_idx (interview_date),
 
@@ -101,8 +98,7 @@ export const ensureRecruitmentSchema = async () => {
       created_by BIGINT NULL,
 
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
+      updated_at DATETIME NULL DEFAULT NULL,
 
       UNIQUE KEY recruitment_onboarding_candidate_uq (candidate_id),
 
@@ -198,8 +194,7 @@ export const ensureRecruitmentSchema = async () => {
     await pool.execute(`
       ALTER TABLE ${table}
         MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        MODIFY updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-          ON UPDATE CURRENT_TIMESTAMP
+        MODIFY updated_at DATETIME NULL DEFAULT NULL
     `);
   }
 

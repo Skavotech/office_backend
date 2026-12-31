@@ -33,8 +33,7 @@ export const ensureAttendanceSchema = async () => {
       note TEXT NULL,
 
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
+      updated_at DATETIME NULL DEFAULT NULL,
 
       UNIQUE KEY unique_attendance_user_date (user_id, attendance_date),
       KEY attendance_date_idx (attendance_date)
@@ -64,8 +63,7 @@ export const ensureAttendanceSchema = async () => {
       reviewed_at DATETIME NULL,
 
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
+      updated_at DATETIME NULL DEFAULT NULL,
 
       KEY correction_status_idx (status),
       KEY correction_user_date_idx (user_id, attendance_date)
@@ -152,15 +150,13 @@ export const ensureAttendanceSchema = async () => {
   await pool.execute(`
     ALTER TABLE attendance_records
       MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      MODIFY updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP
+      MODIFY updated_at DATETIME NULL DEFAULT NULL
   `);
 
   await pool.execute(`
     ALTER TABLE attendance_corrections
       MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      MODIFY updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP
+      MODIFY updated_at DATETIME NULL DEFAULT NULL
   `);
 
   await pool.execute(`
