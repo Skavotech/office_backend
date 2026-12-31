@@ -32,8 +32,8 @@ export const ensureAttendanceSchema = async () => {
       break_minutes INT NOT NULL DEFAULT 0,
       note TEXT NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
       UNIQUE KEY unique_attendance_user_date (user_id, attendance_date),
@@ -63,8 +63,8 @@ export const ensureAttendanceSchema = async () => {
       reviewed_by BIGINT NULL,
       reviewed_at DATETIME NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
       KEY correction_status_idx (status),
@@ -84,7 +84,7 @@ export const ensureAttendanceSchema = async () => {
       days DECIMAL(5, 2) NOT NULL DEFAULT 1,
       leave_request_id BIGINT NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
       PRIMARY KEY (user_id, attendance_date),
       KEY attendance_leave_balance_idx (
@@ -147,25 +147,25 @@ export const ensureAttendanceSchema = async () => {
   // 7. Update Existing Timestamp Columns
   // --------------------------------------------------
   // CREATE TABLE IF NOT EXISTS does not modify existing tables.
-  // Convert existing TIMESTAMP columns to DATETIME.
+  // Keep timestamp defaults compatible with older MySQL versions.
 
   await pool.execute(`
     ALTER TABLE attendance_records
-      MODIFY created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      MODIFY updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      MODIFY updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP
   `);
 
   await pool.execute(`
     ALTER TABLE attendance_corrections
-      MODIFY created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      MODIFY updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      MODIFY updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP
   `);
 
   await pool.execute(`
     ALTER TABLE attendance_leave_deductions
-      MODIFY created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
   `);
 
   console.log("Attendance schema initialized successfully.");

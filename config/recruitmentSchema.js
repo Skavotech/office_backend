@@ -18,8 +18,8 @@ export const ensureRecruitmentSchema = async () => {
       posted_date DATE NOT NULL,
       created_by BIGINT NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
       KEY recruitment_jobs_status_idx (status)
@@ -46,8 +46,8 @@ export const ensureRecruitmentSchema = async () => {
       notes TEXT NULL,
       created_by BIGINT NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
       KEY recruitment_candidates_stage_idx (stage),
@@ -75,8 +75,8 @@ export const ensureRecruitmentSchema = async () => {
       feedback TEXT NULL,
       created_by BIGINT NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
       KEY recruitment_interviews_date_idx (interview_date),
@@ -100,8 +100,8 @@ export const ensureRecruitmentSchema = async () => {
       completed_at DATETIME NULL,
       created_by BIGINT NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
       UNIQUE KEY recruitment_onboarding_candidate_uq (candidate_id),
@@ -126,7 +126,7 @@ export const ensureRecruitmentSchema = async () => {
       completed_at DATETIME NULL,
       completed_by BIGINT NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
       KEY recruitment_tasks_onboarding_idx (onboarding_id),
 
@@ -156,7 +156,7 @@ export const ensureRecruitmentSchema = async () => {
       reviewed_by BIGINT NULL,
       reviewed_at DATETIME NULL,
 
-      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
       KEY recruitment_documents_onboarding_idx (onboarding_id),
 
@@ -182,7 +182,7 @@ export const ensureRecruitmentSchema = async () => {
   }
 
   // --------------------------------------------------
-  // 8. Migrate Existing TIMESTAMP Columns to DATETIME
+  // 8. Keep Existing Timestamp Columns Compatible
   // --------------------------------------------------
   // Important:
   // CREATE TABLE IF NOT EXISTS does not modify existing tables.
@@ -197,8 +197,8 @@ export const ensureRecruitmentSchema = async () => {
   for (const table of tablesWithUpdatedAt) {
     await pool.execute(`
       ALTER TABLE ${table}
-        MODIFY created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        MODIFY updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        MODIFY updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
           ON UPDATE CURRENT_TIMESTAMP
     `);
   }
@@ -211,7 +211,7 @@ export const ensureRecruitmentSchema = async () => {
   for (const table of tablesWithCreatedAtOnly) {
     await pool.execute(`
       ALTER TABLE ${table}
-        MODIFY created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
     `);
   }
 
